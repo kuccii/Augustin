@@ -7,9 +7,9 @@ A personal portfolio site built with **TanStack Start** (React 19, plain JavaScr
 ## Key Files
 
 - `src/routes/__root.jsx`: the HTML document (`HeadContent`, `Scripts`) and the theme provider. There is **no `index.html`**.
-- `src/routes/*.jsx`: one page per file (`index.jsx` → `/`). `src/routeTree.gen.ts` is generated on every dev/build run — never edit or commit it.
-- `src/components/site/`: the page sections (Header, Hero, Featured, About, Experience, Training, Contact).
-- `src/lib/cv-data.js`: all site content and asset paths.
+- `src/routes/_site.jsx` is the layout; pages are in `src/routes/_site/` (`index`, `about`, `experience.index`, `experience.$group`, `training`, `resume`, `contact`). `src/routeTree.gen.ts` is generated on every dev/build run — never edit or commit it.
+- `src/components/site/`: shared site components (SiteHeader, SiteFooter, PageHeader, Section, ProjectRow, WorkstreamCard, ContactForm). `src/lib/work.js` and `seo.js` hold helpers.
+- `src/lib/cv-data.js`: all site content (grouped `WORKSTREAMS`, `TRAINING_GROUPS`) and asset paths. `scripts/make-cv.py` regenerates the CV PDF from it.
 - `src/components/ui/`: shadcn/ui kit (JSX). `src/index.css` + `tailwind.config.js`: design tokens.
 - `vite.config.js`: `tanstackStart()`, `nitro()` (builds the server; picks the Vercel preset automatically when `VERCEL=1`) and `react()`, plus the `@` alias for `src/`. Keep all three plugins.
 - `public/`: static images and the CV PDF, served from `/`.

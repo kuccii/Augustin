@@ -46,7 +46,8 @@ export default {
   			brand: {
   				DEFAULT: 'hsl(var(--brand))',
   				foreground: 'hsl(var(--brand-foreground))',
-  				soft: 'hsl(var(--brand-soft))'
+  				soft: 'hsl(var(--brand-soft))',
+  				ink: 'hsl(var(--brand-ink))'
   			},
   			invert: {
   				DEFAULT: 'hsl(var(--invert))',
