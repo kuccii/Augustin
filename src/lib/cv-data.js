@@ -1,4 +1,4 @@
-// All site content lives here: pages and the printable resume read from these exports.
+// All site content lives here: pages and the pages read from these exports.
 
 export const SITE_NAME = "Augustin Kimonyo";
 export const SITE_TITLE = "Gender and Social Inclusion Expert and Master Trainer";

@@ -10,9 +10,8 @@ import { SITE_NAME } from "@/lib/cv-data";
 export const NAV = [
   { to: "/", label: "Home", exact: true },
   { to: "/about", label: "About" },
-  { to: "/experience", label: "Experience" },
+  { to: "/experience", label: "Work" },
   { to: "/training", label: "Training" },
-  { to: "/resume", label: "Resume" },
 ];
 
 export default function SiteHeader() {
@@ -20,8 +19,8 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur print:hidden">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="font-display text-xl font-semibold tracking-tight" aria-label={`${SITE_NAME}, home`}>
-          Augustin <span className="text-brand-ink">Kimonyo</span>
+        <Link to="/" className="font-display text-lg font-extrabold tracking-tight" aria-label={`${SITE_NAME}, home`}>
+          Augustin Kimonyo<span className="text-brand">.</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

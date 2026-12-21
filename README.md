@@ -37,7 +37,7 @@ Without `CONTACT_FROM`, mail is sent from Resend's shared test address, which on
 
 ## Content and assets
 
-- Pages (`src/routes/_site/`): `/` home, `/about`, `/experience`, `/experience/{policy,strategy,audits,evaluation,research}`, `/training`, `/resume` (printable), `/contact`. `src/routes/_site.jsx` is the shared layout (header, footer).
+- Pages (`src/routes/_site/`): `/` home, `/about`, `/experience` (shown as "Work"), `/experience/{policy,strategy,audits,evaluation,research}`, `/training`, `/contact`. `src/routes/_site.jsx` is the shared layout (header, footer).
 - All content lives in `src/lib/cv-data.js`. To add an assignment, add a `[year, title, client, role]` row to the matching group in `WORKSTREAMS` (or `TRAINING_GROUPS`); every page, the counts and the resume update automatically. To add a new group, add an object with a unique `slug`.
 - Page SEO comes from `src/lib/seo.js`; helpers for counts and year spans are in `src/lib/work.js`.
 - The hero image and the three featured images are loaded from the original site's media host (`media.base44.com`). If an image fails to load, the page switches to the local illustration in `public/images/`. To stop depending on that host, download the originals into `public/images/` and update the paths in `src/lib/cv-data.js`.
