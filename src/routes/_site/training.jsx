@@ -6,7 +6,7 @@ import PageHeader from "@/components/site/PageHeader";
 import ProjectCard from "@/components/site/ProjectCard";
 import Section from "@/components/site/Section";
 import { CERTS, PARTNERS, TRAINING_GROUPS } from "@/lib/cv-data";
-import { STREAM_ICONS } from "@/lib/icons";
+import { STREAM_ICONS, STREAM_IMAGES } from "@/lib/icons";
 import { pageHead } from "@/lib/seo";
 import { trainingCount } from "@/lib/work";
 
@@ -25,6 +25,7 @@ function Training() {
         eyebrow="Training"
         title="Training and facilitation"
         icon={STREAM_ICONS.training}
+        image={STREAM_IMAGES.training}
         intro={`${trainingCount()} selected engagements across four themes, delivered as a certified Master Trainer.`}
       >
         {TRAINING_GROUPS.map((g) => (

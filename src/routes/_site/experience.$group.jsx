@@ -7,7 +7,7 @@ import ProjectCard from "@/components/site/ProjectCard";
 import Section from "@/components/site/Section";
 import WorkstreamCard from "@/components/site/WorkstreamCard";
 import { Button } from "@/components/ui/button";
-import { STREAM_ICONS } from "@/lib/icons";
+import { STREAM_ICONS, STREAM_IMAGES } from "@/lib/icons";
 import { pageHead } from "@/lib/seo";
 import { allWorkstreams, clientsOf, getWorkstream, yearSpan } from "@/lib/work";
 
@@ -37,6 +37,7 @@ function Group() {
       <PageHeader
         crumbs={[{ label: "Work", to: "/experience" }, { label: stream.title }]}
         icon={STREAM_ICONS[slug]}
+        image={STREAM_IMAGES[slug]}
         title={stream.title}
         intro={stream.summary}
       >
@@ -56,7 +57,7 @@ function Group() {
         <Section id="more" title="More work">
           <div className="grid gap-6 sm:grid-cols-2">
             {others.map((s) => (
-              <WorkstreamCard key={s.slug} icon={STREAM_ICONS[s.slug]} to="/experience/$group" params={{ group: s.slug }} title={s.title} summary={s.summary} meta={`${s.projects.length} assignments · ${yearSpan(s.projects)}`} />
+              <WorkstreamCard key={s.slug} icon={STREAM_ICONS[s.slug]} image={STREAM_IMAGES[s.slug]} to="/experience/$group" params={{ group: s.slug }} title={s.title} summary={s.summary} meta={`${s.projects.length} assignments · ${yearSpan(s.projects)}`} />
             ))}
           </div>
         </Section>

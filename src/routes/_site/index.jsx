@@ -9,7 +9,7 @@ import { Image } from "@/components/ui/image";
 import {
   CONTACT_EMAIL, CV_URL, TESTIMONIALS, FEATURED, LANGUAGES, LOCATION, PARTNERS, SITE_NAME, SITE_TITLE, SKILL_TAGS, STATS,
 } from "@/lib/cv-data";
-import { STREAM_ICONS } from "@/lib/icons";
+import { STREAM_ICONS, STREAM_IMAGES } from "@/lib/icons";
 import { pageHead } from "@/lib/seo";
 import { allWorkstreams, projectId, trainingCount, yearSpan } from "@/lib/work";
 
@@ -93,6 +93,7 @@ function Home() {
               <WorkstreamCard
                 key={s.slug}
                 icon={STREAM_ICONS[s.slug]}
+                image={STREAM_IMAGES[s.slug]}
                 to="/experience/$group"
                 params={{ group: s.slug }}
                 title={s.title}
@@ -102,6 +103,7 @@ function Home() {
             ))}
             <WorkstreamCard
               icon={STREAM_ICONS.training}
+              image={STREAM_IMAGES.training}
               to="/training"
               title="Training and facilitation"
               summary="Training of trainers and workshops on engaging men, SGBV prevention, GALS and gender responsive budgeting."

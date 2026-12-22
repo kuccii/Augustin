@@ -1,17 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import Container from "@/components/site/Container";
+import { Image } from "@/components/ui/image";
 
 /**
  * Dark banner at the top of every inner page.
  * `crumbs` is an optional list of { label, to } ending with the current page (no `to`).
  * `icon` is an optional lucide component shown in a brand tile.
  */
-export default function PageHeader({ eyebrow, title, intro, crumbs, icon: Icon, children }) {
+export default function PageHeader({ eyebrow, title, intro, crumbs, icon: Icon, image, children }) {
   return (
     <div className="relative overflow-hidden bg-invert text-invert-foreground">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/25 blur-3xl" />
-      <Container className="relative py-14 md:py-20">
+      <Container className={`relative py-14 md:py-20 ${image ? "grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]" : ""}`}>
+        <div>
         {crumbs?.length ? (
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-invert-muted">
@@ -29,6 +31,12 @@ export default function PageHeader({ eyebrow, title, intro, crumbs, icon: Icon, 
         <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">{title}</h1>
         {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-invert-muted md:text-xl">{intro}</p>}
         {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
+        </div>
+        {image && (
+          <div className="hidden overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl lg:block">
+            <Image src={image} alt="" className="aspect-[4/3] w-full" />
+          </div>
+        )}
       </Container>
     </div>
   );
