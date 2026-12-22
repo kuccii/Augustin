@@ -18,7 +18,7 @@ export default function PageHeader({ eyebrow, title, intro, crumbs, icon: Icon, 
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-1.5">
                   {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
-                  {c.to ? <Link to={c.to} className="underline-offset-4 hover:text-invert-foreground hover:underline">{c.label}</Link> : <span aria-current="page" className="text-invert-foreground">{c.label}</span>}
+                  {c.to ? <Link to={c.to} activeOptions={{ exact: true }} className="underline-offset-4 hover:text-invert-foreground hover:underline">{c.label}</Link> : <span aria-current="page" className="text-invert-foreground">{c.label}</span>}
                 </li>
               ))}
             </ol>

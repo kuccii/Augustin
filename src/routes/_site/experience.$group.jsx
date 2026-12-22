@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_site/experience/$group")({
   },
   head: ({ loaderData }) => {
     const s = loaderData && getWorkstream(loaderData.slug);
-    return s ? pageHead({ title: s.title, description: s.summary }) : {};
+    return s ? pageHead({ title: s.title, description: s.summary, path: `/experience/${s.slug}` }) : {};
   },
   component: Group,
 });
@@ -40,7 +40,7 @@ function Group() {
         title={stream.title}
         intro={stream.summary}
       >
-        <p className="text-sm text-invert-muted">{stream.projects.length} assignments · {yearSpan(stream.projects)} · {clients.length} clients</p>
+        <p className="text-sm text-invert-muted">{stream.projects.length} assignments · {yearSpan(stream.projects)}</p>
       </PageHeader>
       <Container className="space-y-16 py-12 md:py-16">
         <Section id="assignments" title="Assignments">
@@ -63,7 +63,7 @@ function Group() {
 
         <aside className="rounded-3xl bg-invert p-8 text-invert-foreground md:p-12">
           <h2 className="font-display text-2xl font-extrabold md:text-3xl">Need similar work done?</h2>
-          <Button asChild className="mt-5 rounded-full bg-brand text-brand-foreground hover:bg-brand/90"><Link to="/contact">Contact Augustin <ArrowRight className="h-4 w-4" /></Link></Button>
+          <Button asChild className="mt-5 rounded-full bg-brand text-brand-foreground hover:bg-brand/90"><Link to="/contact" search={{ topic: stream.title }}>Discuss this work <ArrowRight className="h-4 w-4" /></Link></Button>
         </aside>
       </Container>
     </>

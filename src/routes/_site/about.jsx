@@ -10,7 +10,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/about")({
   head: () => pageHead({
-    title: "About",
+    title: "About", path: "/about",
     description: "About Augustin Kimonyo, gender and social inclusion expert and Master Trainer in Kigali, Rwanda: approach, education, languages and countries of work.",
   }),
   component: About,

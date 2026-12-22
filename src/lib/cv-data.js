@@ -2,6 +2,7 @@
 
 export const SITE_NAME = "Augustin Kimonyo";
 export const SITE_TITLE = "Gender and Social Inclusion Expert and Master Trainer";
+export const SITE_URL = "https://augustin.nutekh.com";
 export const LOCATION = "Kigali, Rwanda";
 export const CONTACT_EMAIL = "akimonyo1@gmail.com";
 export const CV_URL = "/files/Augustin_Kimonyo_CV.pdf";
@@ -164,6 +165,10 @@ export const FEATURED = [
     imgFallback: "/images/featured-3.svg",
   },
 ];
+
+// Short endorsements from clients or partners, shown on the home page when the list is not empty.
+// Add real quotes only, with permission: { quote, name, role, org }.
+export const TESTIMONIALS = [];
 
 export const EDUCATION = [
   ["2004–2005", "MA, Gender Studies (research based)", "University of Cape Town"],

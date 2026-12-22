@@ -7,11 +7,11 @@ import WorkstreamCard from "@/components/site/WorkstreamCard";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import {
-  CONTACT_EMAIL, CV_URL, FEATURED, LANGUAGES, LOCATION, PARTNERS, SITE_NAME, SITE_TITLE, SKILL_TAGS, STATS,
+  CONTACT_EMAIL, CV_URL, TESTIMONIALS, FEATURED, LANGUAGES, LOCATION, PARTNERS, SITE_NAME, SITE_TITLE, SKILL_TAGS, STATS,
 } from "@/lib/cv-data";
 import { STREAM_ICONS } from "@/lib/icons";
 import { pageHead } from "@/lib/seo";
-import { allWorkstreams, trainingCount, yearSpan } from "@/lib/work";
+import { allWorkstreams, projectId, trainingCount, yearSpan } from "@/lib/work";
 
 const DESCRIPTION =
   "Gender and social inclusion expert and Master Trainer based in Kigali: national policy, strategies, audits, evaluation, research and training across 25 countries.";
@@ -30,7 +30,7 @@ const personJsonLd = {
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
-    ...pageHead({ description: DESCRIPTION }),
+    ...pageHead({ description: DESCRIPTION, path: "" }),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(personJsonLd) }],
   }),
   component: Home,
@@ -69,14 +69,6 @@ function Home() {
             <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 shadow-2xl">
               <Image src={FEATURED[0].img} fallbackSrc="/images/hero.svg" alt="" className="aspect-[4/3] w-full" />
             </div>
-            <div className="absolute -bottom-6 left-4 rounded-2xl bg-card px-5 py-4 text-card-foreground shadow-xl md:-left-6">
-              <p className="font-display text-3xl font-extrabold text-brand-ink">{STATS[0].value}</p>
-              <p className="text-xs text-muted-foreground">{STATS[0].label}</p>
-            </div>
-            <div className="absolute -top-5 right-4 hidden rounded-2xl bg-brand px-5 py-4 text-brand-foreground shadow-xl sm:block md:-right-4">
-              <p className="font-display text-3xl font-extrabold">{STATS[1].value}</p>
-              <p className="text-xs opacity-80">{STATS[1].label}</p>
-            </div>
           </div>
         </Container>
       </section>
@@ -113,7 +105,7 @@ function Home() {
               to="/training"
               title="Training and facilitation"
               summary="Training of trainers and workshops on engaging men, SGBV prevention, GALS and gender responsive budgeting."
-              meta={`${trainingCount()} engagements`}
+              meta={`${trainingCount()} selected engagements`}
             />
           </div>
         </Section>
@@ -122,7 +114,7 @@ function Home() {
         <Section id="selected" title="Selected work" intro="Recent and defining assignments.">
           <div className="grid gap-8 md:grid-cols-3">
             {FEATURED.map((f) => (
-              <Link key={f.title} to="/experience/$group" params={{ group: f.slug }} className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link key={f.title} to="/experience/$group" params={{ group: f.slug }} hash={projectId(f.title)} className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card text-card-foreground transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="overflow-hidden bg-brand-soft">
                   <Image src={f.img} fallbackSrc={f.imgFallback} alt="" className="aspect-[4/3] w-full transition duration-500 group-hover:scale-105" />
                 </div>
@@ -132,7 +124,7 @@ function Home() {
                   </ul>
                   <h3 className="mt-4 font-display text-xl font-bold leading-snug">{f.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-muted-foreground">{f.meta}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink">See related work <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink">View this assignment <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
                 </div>
               </Link>
             ))}
@@ -155,6 +147,19 @@ function Home() {
       </section>
 
       <Container className="space-y-24 py-20 md:py-28">
+        {TESTIMONIALS.length > 0 && (
+          <Section id="testimonials" title="What partners say">
+            <div className="grid gap-6 md:grid-cols-2">
+              {TESTIMONIALS.map((t) => (
+                <figure key={t.name} className="rounded-3xl border border-border bg-card p-8">
+                  <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
+                  <figcaption className="mt-5 text-sm text-muted-foreground"><span className="font-semibold text-foreground">{t.name}</span>, {t.role}, {t.org}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Section>
+        )}
+
         <Section id="expertise" title="Core expertise">
           <ul className="flex flex-wrap gap-2.5">
             {SKILL_TAGS.map((t) => <li key={t}><Chip className="px-4 py-1.5">{t}</Chip></li>)}

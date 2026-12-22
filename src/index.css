@@ -1,3 +1,4 @@
+@import "@fontsource-variable/inter-tight";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -37,9 +38,9 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.75rem;
-    --font-heading: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --sidebar-background: 38 45% 97%;
     --sidebar-foreground: 24 18% 11%;

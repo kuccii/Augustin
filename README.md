@@ -42,3 +42,9 @@ Without `CONTACT_FROM`, mail is sent from Resend's shared test address, which on
 - Page SEO comes from `src/lib/seo.js`; helpers for counts and year spans are in `src/lib/work.js`.
 - The hero image and the three featured images are loaded from the original site's media host (`media.base44.com`). If an image fails to load, the page switches to the local illustration in `public/images/`. To stop depending on that host, download the originals into `public/images/` and update the paths in `src/lib/cv-data.js`.
 - The CV button serves `public/files/Augustin_Kimonyo_CV.pdf`, a CV generated from the content in `src/lib/cv-data.js`. Regenerate it with `python3 scripts/make-cv.py` (needs `reportlab`) after changing the content.
+
+## Search and sharing
+
+- `SITE_URL` in `src/lib/cv-data.js` is the public address used for canonical links, the social preview image (`public/images/og.png`) and `public/sitemap.xml`. Update all three if the domain changes.
+- `TESTIMONIALS` in `src/lib/cv-data.js` is empty. Add real quotes (`{ quote, name, role, org }`) and a "What partners say" section appears on the home page.
+- Fonts (Inter Tight) are bundled via `@fontsource-variable/inter-tight`; nothing loads from Google.

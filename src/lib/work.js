@@ -4,6 +4,10 @@ import { TRAINING_GROUPS, WORKSTREAMS } from "@/lib/cv-data";
 
 const firstYear = (year) => Number.parseInt(year, 10);
 
+/** Stable anchor for an assignment, e.g. "revision-of-the-national-policy-against-gbv-2011". */
+export const projectId = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
 export const toProject = ([year, title, client, role]) => ({ year, title, client, role });
 
 export function getWorkstream(slug) {

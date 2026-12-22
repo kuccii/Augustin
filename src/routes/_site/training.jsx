@@ -12,7 +12,7 @@ import { trainingCount } from "@/lib/work";
 
 export const Route = createFileRoute("/_site/training")({
   head: () => pageHead({
-    title: "Training",
+    title: "Training", path: "/training",
     description: "Training of trainers and workshops on engaging men, SGBV prevention, GALS and gender responsive budgeting led by Augustin Kimonyo.",
   }),
   component: Training,
@@ -25,7 +25,7 @@ function Training() {
         eyebrow="Training"
         title="Training and facilitation"
         icon={STREAM_ICONS.training}
-        intro={`${trainingCount()} engagements across four themes, delivered as a certified Master Trainer.`}
+        intro={`${trainingCount()} selected engagements across four themes, delivered as a certified Master Trainer.`}
       >
         {TRAINING_GROUPS.map((g) => (
           <a key={g.slug} href={`#${g.slug}`} className="rounded-full border border-white/20 px-4 py-1.5 text-sm hover:bg-white/10">{g.title}</a>

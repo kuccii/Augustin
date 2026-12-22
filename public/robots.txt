@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://augustin.nutekh.com/sitemap.xml

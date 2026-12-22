@@ -10,9 +10,9 @@ import { sendContactMessage } from "@/lib/contact";
 
 const EMPTY = { name: "", email: "", subject: "", message: "", website: "" };
 
-export default function ContactForm() {
+export default function ContactForm({ initialSubject = "" }) {
   const send = useServerFn(sendContactMessage);
-  const [values, setValues] = useState(EMPTY);
+  const [values, setValues] = useState({ ...EMPTY, subject: initialSubject });
   // idle | sending | sent | error
   const [status, setStatus] = useState({ state: "idle", message: "" });
 

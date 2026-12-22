@@ -11,7 +11,7 @@ import { allWorkstreams, consultancyCount, trainingCount, yearSpan } from "@/lib
 
 export const Route = createFileRoute("/_site/experience/")({
   head: () => pageHead({
-    title: "Work",
+    title: "Work", path: "/experience",
     description: "Consultancy work of Augustin Kimonyo grouped by kind: policy, strategy, audits, evaluation and research.",
   }),
   component: Experience,
@@ -29,7 +29,7 @@ function Experience() {
       <PageHeader
         eyebrow="Work"
         title="Work, grouped by what it delivers"
-        intro={`${consultancyCount()} consultancy assignments from ${yearSpan(all)}, plus ${trainingCount()} training engagements.`}
+        intro={`${consultancyCount()} consultancy assignments from ${yearSpan(all)}, plus ${trainingCount()} selected training engagements.`}
       />
       <Container className="py-12 md:py-16">
         <div role="group" aria-label="Filter by area of work" className="mb-12 flex flex-wrap gap-2">

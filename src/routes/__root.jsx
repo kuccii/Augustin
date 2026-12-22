@@ -17,8 +17,6 @@ export const Route = createRootRoute({
       { name: "description", content: "Gender and social inclusion expert and Master Trainer: policy, research and training across 25 countries." },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: appCss },
     ],
   }),
